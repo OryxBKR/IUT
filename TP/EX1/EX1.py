@@ -1,11 +1,9 @@
 #1
 
 import csv
-from pathlib import Path
 from matplotlib.pyplot import bar, show
 
-csv_path = Path(__file__).resolve().with_name('file_bands2.csv')
-with csv_path.open(newline='', encoding='utf-8') as f:
+with open('file_bands2.csv', newline='', encoding='utf-8') as f:
     r = csv.reader(f)
     liste_albums = list(r)
     

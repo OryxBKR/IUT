@@ -1,8 +1,8 @@
 from csv_ical import Convert
 
 convert = Convert()
-convert.ICS_FILE_LOCATION = 'file.ics'
-convert.CSV_FILE_LOCATION = 'file.csv'
+convert.ICS_FILE_LOCATION = 'ADECal.ics'
+convert.CSV_FILE_LOCATION = 'ADECal.csv'
 
 convert.read_ical(convert.ICS_FILE_LOCATION)
 
