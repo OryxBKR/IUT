@@ -28,13 +28,12 @@ def lecture_donnees(donnes):
     return d
 
 
-def moyenne(donnes):
+def moyenne(donnes,departement):
     somme = 0
     l=0
     demande=str(donnes)
     while demande not in ["2008", "2016", "2021", "2023"]:
         demande = input("Veuillez entrer une donnée valide (2008, 2016, 2021 ou 2023) : ")
-    #demande=input("Quelle année voulez-vous ? (2008, 2016, 2021 ou 2023) ")
     if demande == "2008":
         c=2
         donnes = lecture_donnees(do_2008)
@@ -47,18 +46,20 @@ def moyenne(donnes):
     elif demande == "2023":
         c=2
         donnes = lecture_donnees(do_2023)
+    while str(departement) not in (donnes[i][c] for i in range(len(donnes))):
+            departement = str(input("Veuillez entrer un code département (ex: 89) : "))
     for element in donnes:
-        if element[c] == '89':
+        if element[c] == str(departement):
             somme += int(element[-1])
             l+=1
     return somme / l if l > 0 else 0
 
 
-def compare_moyennes():
-    moy_2008 = moyenne(2008)
-    moy_2016 = moyenne(2016)
-    moy_2021 = moyenne(2021)
-    moy_2023 = moyenne(2023)
+def compare_moyennes(departement):
+    moy_2008 = moyenne(2008, departement)
+    moy_2016 = moyenne(2016, departement)
+    moy_2021 = moyenne(2021, departement)
+    moy_2023 = moyenne(2023, departement)
     
     plt.scatter(['2008', '2016', '2021', '2023'], [moy_2008, moy_2016, moy_2021, moy_2023])
     moyennes = [moy_2008, moy_2016, moy_2021, moy_2023]
@@ -73,12 +74,12 @@ def compare_moyennes():
 
 
 
-print(moyenne(2008))
-print(moyenne(2016))
-print(moyenne(2021))
-print(moyenne(2023))
+#print(moyenne(2008, "89"))
+#print(moyenne(2016))
+#print(moyenne(2021))
+#print(moyenne(2023))
 
-print(compare_moyennes())
+print(compare_moyennes(89))
 
 #print(lecture_donnees(do_2021))
 
