@@ -96,9 +96,19 @@ def nombre_de_communes_par_departement_et_maxi(donnes):
         if nb[element] > max_com:
             max_com = nb[element]
             commune_max = element
-    print(nb)
-    return f"la région ayant le plus de communes est le {commune_max}, qui est de {max_com} communes"
+            
+    return nb,commune_max,max_com
 
+
+def graphique_nombre_de_communes_par_departement(donnes):
+    nb,commune_max,max_com = nombre_de_communes_par_departement_et_maxi(donnes)
+    plt.bar(nb.keys(), nb.values())
+    plt.xlabel("Départements")
+    plt.ylabel("Nombre de communes")
+    plt.title("Nombre de communes par département")
+    plt.xticks(rotation=90)
+    plt.grid(axis='y')
+    plt.show()
 
 
 #print(moyenne(2008, "89"))
@@ -109,6 +119,7 @@ def nombre_de_communes_par_departement_et_maxi(donnes):
 #print(compare_moyennes(89))
 
 #print(lecture_donnees(do_2021))
+nb,co_max,max_com=nombre_de_communes_par_departement_et_maxi(2023)
+#print(nb)
 
-print(nombre_de_communes_par_departement_et_maxi(2023))
-
+graphique_nombre_de_communes_par_departement(2023)
