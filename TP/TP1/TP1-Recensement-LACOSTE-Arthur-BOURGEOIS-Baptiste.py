@@ -1,5 +1,5 @@
 import csv
-from matplotlib.pyplot import bar, show
+import matplotlib.pyplot as plt
 
 with open('donnees_2008.csv', newline='', encoding='utf-8') as f:
     r = csv.reader(f)
@@ -53,10 +53,32 @@ def moyenne(donnes):
             l+=1
     return somme / l if l > 0 else 0
 
+
+def compare_moyennes():
+    moy_2008 = moyenne(2008)
+    moy_2016 = moyenne(2016)
+    moy_2021 = moyenne(2021)
+    moy_2023 = moyenne(2023)
+    
+    plt.scatter(['2008', '2016', '2021', '2023'], [moy_2008, moy_2016, moy_2021, moy_2023])
+    moyennes = [moy_2008, moy_2016, moy_2021, moy_2023]
+    plt.yticks(range(int(min(moyennes))-50, int(max(moyennes))+50, 10))
+    plt.xlabel("Années")
+    plt.ylabel("Moyenne pop totale")
+    plt.grid()
+    plt.title("Évolution de la population")
+
+    plt.show()
+
+
+
+
 print(moyenne(2008))
 print(moyenne(2016))
 print(moyenne(2021))
 print(moyenne(2023))
+
+print(compare_moyennes())
 
 #print(lecture_donnees(do_2021))
 
